@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jara Beach Resort — Indulgent Escapes, Ibeju-Lekki, Lagos</title>
+<meta name="description" content="Nigeria's premier award-winning all-inclusive beach resort. 20 en-suite rooms, private beach, pools, gourmet dining in Ibeju-Lekki, Lagos.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --sand: #e8ddd0;
+    --sand-dark: #c9b99a;
+    --ocean: #1a3a4a;
+    --ocean-mid: #2d5a6b;
+    --coral: #c8704a;
+    --coral-light: #d4855e;
+    --cream: #faf7f2;
+    --ink: #0f1a1f;
+    --gold: #b8965a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background-color: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  h1, h2, h3, h4, .serif {
+    font-family: 'Playfair Display', serif;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--sand-dark); border-radius: 2px; }
+
+  .cursor-dot, .cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .cursor-dot {
+    width: 6px; height: 6px;
+    background: var(--coral);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(200,112,74,0.4);
+    transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease;
+  }
+  .cursor-ring.hovered {
+    width: 54px; height: 54px;
+    border-color: rgba(200,112,74,0.7);
+    background: rgba(200,112,74,0.06);
+  }
+
+  .glass {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .glass-dark {
+    background: rgba(10,20,25,0.55);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  #navbar { transition: transform 0.6s cubic-bezier(0.16,1,0.3,1), background 0.6s; }
+  #navbar.hide { transform: translateY(-110%); }
+  #navbar.scrolled #nav-bg { background: rgba(10,20,25,0.92) !important; border-bottom-color: rgba(255,255,255,0.06) !important; }
+
+  .nav-link::after {
+    content: '';
+    display: block;
+    height: 1px;
+    background: rgba(255,255,255,0.5);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+  .nav-link:hover::after { transform: scaleX(1); }
+  .nav-link { transition: color 0.4s, letter-spacing 0.7s cubic-bezier(0.16,1,0.3,1); }
+  .nav-link:hover { letter-spacing: 0.3em; color: white; }
+
+  #mobile-menu {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.8s cubic-bezier(0.16,1,0.3,1);
+  }
+  #mobile-menu.open { clip-path: inset(0 0 0% 0); }
+
+  @keyframes heroReveal {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-line { animation: heroReveal 1.2s cubic-bezier(0.16,1,0.3,1) both; }
+  .hero-line:nth-child(1) { animation-delay: 0.3s; }
+  .hero-line:nth-child(2) { animation-delay: 0.55s; }
+  .hero-line:nth-child(3) { animation-delay: 0.75s; }
+  .hero-line:nth-child(4) { animation-delay: 0.95s; }
+  .hero-line:nth-child(5) { animation-delay: 1.1s; }
+
+  @keyframes slowZoom {
+    from { transform: scale(1.08); }
+    to   { transform: scale(1); }
+  }
+  .hero-img { animation: slowZoom 12s cubic-bezier(0.16,1,0.3,1) both; }
+
+  .booking-field { border-right: 1px solid rgba(255,255,255,0.1); }
+  .booking-field:last-of-type { border-right: none; }
+
+  .datepicker-popup {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    min-width: 300px;
+    background: #0f1a1f;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+  }
+  .datepicker-popup.visible { display: block; }
+  .cal-day {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .cal-day:hover:not(.disabled):not(.empty) { background: var(--coral); color: white; }
+  .cal-day.selected { background: var(--coral); color: white; }
+  .cal-day.in-range { background: rgba(200,112,74,0.2); border-radius: 0; }
+  .cal-day.disabled { opacity: 0.3; cursor: not-allowed; }
+  .cal-day.empty { cursor: default; }
+
+  .guest-popup {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: 280px;
+    background: #0f1a1f;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+  }
+  .guest-popup.visible { display: block; }
+
+  @keyframes countUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.revealed { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0; transform: translateX(-40px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal-left.revealed { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0; transform: translateX(40px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal-right.revealed { opacity: 1; transform: translateX(0); }
+
+  .room-tab { transition: all 0.4s ease; }
+  .room-tab.active { background: var(--ink); color: white; }
+  .room-panel { display: none; }
+  .room-panel.active { display: grid; }
+
+  .gallery-item { overflow: hidden; border-radius: 12px; }
+  .gallery-item img { transition: transform 1.2s cubic-bezier(0.16,1,0.3,1); width: 100%; height: 100%; object-fit: cover; }
+  .gallery-item:hover img { transform: scale(1.06); }
+
+  .map-embed { filter: grayscale(30%) contrast(1.05); border-radius: 20px; overflow: hidden; }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-track:hover { animation-play-state: paused; }
+
+  .noise::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .amenity-item { display: flex; align-items: center; gap: 10px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: #6b6b5e; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 36px;
+    background: var(--coral);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-radius: 100px;
+    transition: background 0.4s, box-shadow 0.4s, transform 0.3s;
+    box-shadow: 0 8px 30px rgba(200,112,74,0.3);
+  }
+  .btn-primary:hover { background: var(--coral-light); transform: translateY(-2px); box-shadow: 0 16px 40px rgba(200,112,74,0.4); }
+  @media (max-width: 640px) {
+  .btn-primary, .btn-outline-white {
+    padding: 12px 28px;
+    font-size: 10px;
+  }
+}
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 36px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-radius: 100px;
+    transition: all 0.4s;
+  }
+  .btn-outline:hover { background: var(--ink); color: white; }
+
+  .btn-outline-white {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 36px;
+    border: 1px solid rgba(255,255,255,0.35);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-radius: 100px;
+    transition: all 0.4s;
+  }
+  .btn-outline-white:hover { background: white; color: var(--ink); }
+
+  .divider { width: 40px; height: 1px; background: var(--sand-dark); display: inline-block; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    backdrop-filter: blur(8px);
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--coral);
+    font-weight: 500;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--coral);
+  }
+  .award-ring {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 12px;
+  }
+  .rooms-scroll { scrollbar-width: none; }
+  .rooms-scroll::-webkit-scrollbar { display: none; }
+
+  .testimonial-card {
+    background: white;
+    border-radius: 20px;
+    padding: 36px;
+    border: 1px solid #f0ebe3;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.04);
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(0,0,0,0.08); }
+
+  .faq-body { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.16,1,0.3,1); }
+  .faq-body.open { max-height: 300px; }
+  .faq-icon { transition: transform 0.4s ease; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  @media (max-width: 768px) {
+    .hero-title { font-size: clamp(2.8rem, 12vw, 5rem); }
+    .booking-field { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .booking-field:last-of-type { border-bottom: none; }
+    .datepicker-popup {
+  left: 0;
+  right: 0;
+  transform: none;
+  min-width: unset;
+  width: calc(100vw - 32px);
+  max-width: 340px;
+}
+.guest-popup {
+  left: 0;
+  transform: none;
+  width: calc(100vw - 32px);
+  max-width: 300px;
+}
+.booking-field {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+  }
+</style>
+</head>
+
+<body>
+<section>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50">
+  <div id="nav-bg" class="absolute inset-0 border-b border-transparent transition-all duration-700"></div>
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-12 h-16 lg:h-20 flex items-center justify-between">
+
+    <a href="#" class="group z-10 flex flex-col">
+      <span class="font-serif text-2xl lg:text-3xl text-white tracking-[-0.03em] leading-none transition-all duration-700 group-hover:tracking-[0.01em]">JARA</span>
+      <span class="text-[9px] tracking-[0.35em] uppercase text-white/40 group-hover:text-white/60 transition-colors duration-500">Beach Resort</span>
+    </a>
+
+    <div class="hidden lg:flex items-center gap-16 xl:gap-20">
+      <a href="#discover" class="nav-link text-[11px] tracking-[0.28em] uppercase font-light text-stone-400">Experiences</a>
+      <a href="#rooms" class="nav-link text-[11px] tracking-[0.28em] uppercase font-light text-stone-400">Rooms</a>
+      <a href="#dining" class="nav-link text-[11px] tracking-[0.28em] uppercase font-light text-stone-400">Gastronomy</a>
+      <a href="#gallery" class="nav-link text-[11px] tracking-[0.28em] uppercase font-light text-stone-400">Gallery</a>
+      <a href="#location" class="nav-link text-[11px] tracking-[0.28em] uppercase font-light text-stone-400">Location</a>
+    </div>
+
+    <div class="flex items-center gap-5">
+      <a href="#booking" class="hidden lg:flex btn-primary text-[10px]">
+        Reserve Now
+        <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+      </a>
+      <button id="menu-toggle" class="lg:hidden relative z-10 w-10 h-10 flex flex-col items-center justify-center gap-[5px]" aria-label="Menu">
+        <span class="ham-line block w-6 h-px bg-white transition-all duration-500"></span>
+        <span class="ham-line block w-6 h-px bg-white transition-all duration-500"></span>
+        <span class="ham-line block w-6 h-px bg-white transition-all duration-500 w-4"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" class="fixed inset-0 bg-stone-950 z-40 flex flex-col items-center justify-center gap-8 sm:gap-10 lg:hidden overflow-y-auto py-16">
+  <div class="flex flex-col items-center gap-10">
+    <a href="#discover" class="mobile-link font-serif text-4xl text-white hover:text-stone-400 transition-colors">Experiences</a>
+    <a href="#rooms" class="mobile-link font-serif text-4xl text-white hover:text-stone-400 transition-colors">Rooms</a>
+    <a href="#dining" class="mobile-link font-serif text-4xl text-white hover:text-stone-400 transition-colors">Gastronomy</a>
+    <a href="#gallery" class="mobile-link font-serif text-4xl text-white hover:text-stone-400 transition-colors">Gallery</a>
+    <a href="#location" class="mobile-link font-serif text-4xl text-white hover:text-stone-400 transition-colors">Location</a>
+  </div>
+  <a href="#booking" class="mobile-link mt-6 btn-outline-white text-sm">Reserve Your Stay</a>
+  <div class="flex gap-8 mt-4">
+    <a href="https://instagram.com/jarabeachresort" class="text-stone-500 hover:text-white transition-colors"><iconify-icon icon="mdi:instagram" width="22"></iconify-icon></a>
+    <a href="https://facebook.com" class="text-stone-500 hover:text-white transition-colors"><iconify-icon icon="ic:baseline-facebook" width="22"></iconify-icon></a>
+    <a href="https://wa.me/2349090408147" class="text-stone-500 hover:text-white transition-colors"><iconify-icon icon="ic:baseline-whatsapp" width="22"></iconify-icon></a>
+  </div>
+</div>
+<header id="booking" class="relative w-full h-screen min-h-[820px] overflow-hidden bg-stone-950 flex flex-col">
+
+  <div class="absolute inset-0 z-0">
+    <img src="jarabeachimage.avif" alt="Jara Beach Resort aerial" class="hero-img w-full h-full object-cover opacity-70">
+    <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(10,20,25,0.5) 0%, rgba(10,20,25,0.15) 45%, rgba(10,20,25,0.7) 100%);"></div>
+  </div>
+  <div class="relative z-10 hidden sm:flex justify-end pt-24 pr-6 lg:pr-14">
+    <div class="glass rounded-xl px-5 py-3 flex items-center gap-3 hero-line">
+      <iconify-icon icon="solar:medal-ribbons-star-bold" class="text-yellow-400" width="20"></iconify-icon>
+      <div>
+        <p class="text-[9px] tracking-[0.25em] uppercase text-white/60">Africa Prestige Awards</p>
+        <p class="text-[11px] text-white font-medium">Best Beach Resort, Nigeria</p>
+      </div>
+    </div>
+  </div>
+  <div class="relative z-10 flex-1 flex flex-col justify-center items-center text-center px-6 mt-4 sm:-mt-12">
+    <div class="hero-line">
+      <p class="section-label justify-center mb-4 sm:mb-6 text-white/60" style="color:rgba(255,255,255,0.5)">
+        <span style="background:rgba(255,255,255,0.4); width:24px; height:1px; display:inline-block;"></span>
+        Ibeju-Lekki · Lagos, Nigeria
+      </p>
+    </div>
+    <h1 class="hero-line font-serif text-white leading-[0.92] tracking-[-0.02em] mb-6" style="font-size: clamp(2.4rem, 10vw, 7rem);">
+      Indulgent<br><em style="color: var(--sand);">Escapes</em>
+    </h1>
+    <p class="hero-line text-stone-300 font-light text-sm sm:text-base md:text-lg max-w-xl mb-6 sm:mb-10 leading-relaxed px-2">
+      Nigeria's premier award-winning, family-run, all-inclusive beach experience — where the Atlantic meets absolute serenity.
+    </p>
+    <div class="hero-line flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#rooms" class="btn-primary">View Accommodations</a>
+      <a href="#discover" class="btn-outline-white">Explore the Resort</a>
+    </div>
+  </div>
+  <div class="relative z-10 w-full px-3 sm:px-4 pt-2 pb-6 sm:pb-8 lg:pb-12 hero-line">
+    <div class="max-w-4xl mx-auto glass rounded-2xl p-2">
+      <div class="flex flex-col md:flex-row items-stretch">
+        <div class="booking-field relative flex-1 px-5 py-4 cursor-pointer group hover:bg-white/5 rounded-xl transition-colors" id="checkin-trigger">
+          <p class="text-[9px] tracking-[0.3em] uppercase text-stone-500 flex items-center gap-1.5 mb-1">
+            <iconify-icon icon="solar:calendar-linear" width="11"></iconify-icon> Check-In
+          </p>
+          <p class="text-sm text-white font-medium" id="checkin-display">Select Date</p>
+          <div class="datepicker-popup" id="checkin-cal">
+            <div id="cal-checkin"></div>
+          </div>
+        </div>
+        <div class="booking-field relative flex-1 px-5 py-4 cursor-pointer group hover:bg-white/5 rounded-xl transition-colors" id="checkout-trigger">
+          <p class="text-[9px] tracking-[0.3em] uppercase text-stone-500 flex items-center gap-1.5 mb-1">
+            <iconify-icon icon="solar:calendar-linear" width="11"></iconify-icon> Check-Out
+          </p>
+          <p class="text-sm text-white font-medium" id="checkout-display">Select Date</p>
+          <div class="datepicker-popup" id="checkout-cal">
+            <div id="cal-checkout"></div>
+          </div>
+        </div>
+        <div class="booking-field relative flex-1 px-5 py-4 cursor-pointer hover:bg-white/5 rounded-xl transition-colors" id="guest-trigger">
+          <p class="text-[9px] tracking-[0.3em] uppercase text-stone-500 flex items-center gap-1.5 mb-1">
+            <iconify-icon icon="solar:users-group-rounded-linear" width="11"></iconify-icon> Guests
+          </p>
+          <p class="text-sm text-white font-medium" id="guest-display">2 Adults</p>
+          <div class="guest-popup" id="guest-popup">
+            <div class="flex items-center justify-between mb-4">
+              <div><p class="text-white text-sm">Adults</p><p class="text-stone-500 text-xs">Age 13+</p></div>
+              <div class="flex items-center gap-3">
+                <button onclick="changeGuest('adults',-1)" class="w-8 h-8 rounded-full border border-stone-600 text-stone-300 hover:border-white flex items-center justify-center text-lg">−</button>
+                <span id="adults-count" class="text-white w-5 text-center">2</span>
+                <button onclick="changeGuest('adults',1)" class="w-8 h-8 rounded-full border border-stone-600 text-stone-300 hover:border-white flex items-center justify-center text-lg">+</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div><p class="text-white text-sm">Children</p><p class="text-stone-500 text-xs">Ages 2–12</p></div>
+              <div class="flex items-center gap-3">
+                <button onclick="changeGuest('children',-1)" class="w-8 h-8 rounded-full border border-stone-600 text-stone-300 hover:border-white flex items-center justify-center text-lg">−</button>
+                <span id="children-count" class="text-white w-5 text-center">0</span>
+                <button onclick="changeGuest('children',1)" class="w-8 h-8 rounded-full border border-stone-600 text-stone-300 hover:border-white flex items-center justify-center text-lg">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-field relative flex-1 px-5 py-4 cursor-pointer hover:bg-white/5 rounded-xl transition-colors">
+          <p class="text-[9px] tracking-[0.3em] uppercase text-stone-500 flex items-center gap-1.5 mb-1">
+            <iconify-icon icon="solar:home-2-linear" width="11"></iconify-icon> Room Type
+          </p>
+          <select class="text-sm text-white font-medium bg-transparent outline-none w-full cursor-pointer" style="appearance:none; color:white;">
+            <option value="" style="background:#0f1a1f;">Any Room</option>
+            <option value="garden" style="background:#0f1a1f;">Garden Rooms</option>
+            <option value="ocean" style="background:#0f1a1f;">Ocean Deluxe</option>
+            <option value="family" style="background:#0f1a1f;">Family Rooms</option>
+            <option value="studio" style="background:#0f1a1f;">Studios</option>
+            <option value="loft" style="background:#0f1a1f;">The Lofts</option>
+            <option value="superior" style="background:#0f1a1f;">Superior Rooms</option>
+          </select>
+        </div>
+        <button class="m-1 btn-primary rounded-xl px-8 whitespace-nowrap w-full md:w-auto justify-center" onclick="handleSearch()">
+          Check Availability
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="bg-stone-950 border-y border-stone-800/50 py-4 overflow-hidden" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item" data-count="5"></span>
+  </div>
+</div>
+</section>
+
+<section class="py-28 lg:py-40 bg-cream relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-32 items-center">
+
+      <div class="relative reveal-left">
+        <div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-2xl">
+          <img src="jarabeachcab.avif" alt="Jara Beach Resort" class="w-full h-full object-cover">
+          <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(10,20,25,0.3) 0%, transparent 50%);"></div>
+        </div>
+        <div class="absolute -bottom-8 -right-4 lg:-right-12 bg-white rounded-2xl p-6 shadow-xl border border-stone-100">
+          <p class="text-5xl font-serif text-stone-900">20</p>
+          <p class="text-xs tracking-[0.2em] uppercase text-stone-400 mt-1">En-Suite Rooms</p>
+        </div>
+        <div class="absolute -top-4 -left-4 lg:-left-8">
+          <div class="award-ring bg-stone-950" style="border-color: var(--gold);">
+            <iconify-icon icon="solar:star-bold" class="text-yellow-400 mb-1" width="16"></iconify-icon>
+            <p class="text-[8px] text-white tracking-widest uppercase text-center leading-tight">Award<br>Winning</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <p class="section-label mb-6">Welcome to Jara</p>
+        <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl text-stone-900 leading-tight tracking-tight mb-8">
+          A Little Slice<br>of <em style="color: var(--coral);">Paradise</em>
+        </h2>
+        <p class="text-stone-500 font-light leading-relaxed mb-6 text-base">
+          Located on the pristine shores of Ibeju-Lekki, Jara Beach Resort offers a unique escape for day pass visitors and overnight guests alike. Our modern facilities, exceptional all-inclusive service, and breathtaking beachfront location ensure a truly memorable experience.
+        </p>
+        <p class="text-stone-500 font-light leading-relaxed mb-10 text-base">
+          Family owned and operated since 2019, we've built something rare — a place where barefoot luxury and genuine warmth coexist. Accessible by road, nestled between the Atlantic and our private tropical gardens.
+        </p>
+        <div class="grid grid-cols-3 gap-6 mb-10 py-8 border-y border-stone-100">
+          <div>
+            <p class="font-serif text-3xl text-stone-900 mb-1">20+</p>
+            <p class="text-[10px] uppercase tracking-widest text-stone-400">Rooms</p>
+          </div>
+          <div>
+            <p class="font-serif text-3xl text-stone-900 mb-1">7+</p>
+            <p class="text-[10px] uppercase tracking-widest text-stone-400">Yrs Legacy</p>
+          </div>
+          <div>
+            <p class="font-serif text-3xl text-stone-900 mb-1">2</p>
+            <p class="text-[10px] uppercase tracking-widest text-stone-400">Pools</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 flex-wrap">
+          <a href="#rooms" class="btn-primary">Explore Rooms</a>
+          <a href="https://www.jarabeachresort.com/about" target="_blank" class="btn-outline">Our Story</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="discover" class="py-28 lg:py-40 bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 lg:mb-20 gap-8">
+      <div class="reveal">
+        <p class="section-label mb-5">The Jara Experience</p>
+        <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl text-stone-900 tracking-tight leading-tight">
+          More Than<br>a <em style="color:var(--ocean-mid);">Getaway</em>
+        </h2>
+      </div>
+      <p class="reveal text-stone-400 font-light max-w-xs text-sm leading-relaxed">
+        Designed for guests who wish to do as much — or as little — as they like. Every moment, curated.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 reveal" style="min-height: 720px;">
+      <div class="lg:col-span-1 relative group rounded-3xl overflow-hidden cursor-pointer shadow-xl" style="min-height: 600px;">
+        <img src="jaraactivitesone.avif" alt="Beach & Pool Activities" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110">
+        <div class="absolute inset-0 transition-opacity duration-700" style="background: linear-gradient(to top, rgba(5,15,20,0.9) 0%, rgba(5,15,20,0.3) 60%, transparent 100%);"></div>
+        <div class="absolute top-7 left-7">
+          <span class="pill"><iconify-icon icon="solar:water-drops-linear" width="12"></iconify-icon> Signature</span>
+        </div>
+        <div class="absolute bottom-0 left-0 p-8 w-full">
+          <h3 class="font-serif text-4xl text-white mb-3 leading-tight">
+            Fun Without<br><em>Limits</em>
+          </h3>
+          <div class="max-h-0 group-hover:max-h-64 overflow-hidden transition-all duration-700 ease-out">
+            <p class="text-stone-300 text-sm font-light leading-relaxed pt-4 mb-6 border-t border-white/15">
+              Two swimming pools, private beach cabanas, table tennis, pool tables, a 75-inch cinema screen, volleyball courts, and a children's playground — all inclusive.
+            </p>
+            <a href="https://www.jarabeachresort.com/activities" target="_blank" class="inline-flex items-center gap-2 text-[11px] uppercase tracking-widest text-white border-b border-white/30 pb-0.5 hover:opacity-70 transition-opacity">
+              All Activities <iconify-icon icon="solar:arrow-right-linear" width="12"></iconify-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-2 grid grid-rows-2 gap-5" style="min-height: 600px;">
+        <div class="relative group rounded-3xl overflow-hidden cursor-pointer shadow-xl">
+          <img src="jaraactivitestwo.avif" alt="Curated Experiences" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105">
+          <div class="absolute inset-0 bg-stone-950/40 group-hover:bg-stone-950/55 transition-colors duration-500"></div>
+          <div class="absolute inset-0 p-8 flex flex-col justify-center">
+            <span class="pill mb-5 self-start">Curated Expeditions</span>
+            <h3 class="font-serif text-3xl lg:text-4xl text-white mb-3 group-hover:translate-x-2 transition-transform duration-500">Unforgettable Journeys</h3>
+            <p class="text-stone-200 text-sm font-light max-w-md opacity-0 group-hover:opacity-100 translate-y-3 group-hover:translate-y-0 transition-all duration-600 delay-100">
+              Private beach escapes, sunrise strolls, sunset picnics, curated island adventures — every detail designed to elevate your Jara stay.
+            </p>
+          </div>
+          <div class="absolute top-7 right-7 w-10 h-10 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-400">
+            <iconify-icon icon="solar:arrow-right-up-linear" class="text-white" width="16"></iconify-icon>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <div class="relative group rounded-3xl overflow-hidden cursor-pointer shadow-xl">
+            <img src="jaracloth.avif" alt="Premium Activities" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105">
+            <div class="absolute inset-0 bg-stone-950/45 group-hover:bg-stone-950/60 transition-colors duration-500"></div>
+            <div class="absolute inset-0 p-8 flex flex-col justify-center">
+              <span class="pill mb-4 self-start text-[9px]">Exclusive Privileges</span>
+              <h3 class="font-serif text-2xl lg:text-3xl text-white group-hover:translate-x-2 transition-transform duration-500">Premium<br>Offers</h3>
+              <p class="text-stone-200 text-xs font-light mt-3 opacity-0 group-hover:opacity-100 translate-y-3 group-hover:translate-y-0 transition-all duration-600 delay-100">
+                Club access, priority bookings, bespoke packages — more indulgent every time.
+              </p>
+            </div>
+          </div>
+
+          <div class="relative group rounded-3xl overflow-hidden cursor-pointer shadow-xl">
+            <img src="jaraspawellness.avif" alt="Spa & Wellness" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105">
+            <div class="absolute inset-0 bg-stone-950/45 group-hover:bg-stone-950/60 transition-colors duration-500"></div>
+            <div class="absolute inset-0 p-8 flex flex-col justify-center">
+              <span class="pill mb-4 self-start text-[9px]">Restoration</span>
+              <h3 class="font-serif text-2xl lg:text-3xl text-white group-hover:translate-x-2 transition-transform duration-500">Spa &<br>Wellbeing</h3>
+              <p class="text-stone-200 text-xs font-light mt-3 opacity-0 group-hover:opacity-100 translate-y-3 group-hover:translate-y-0 transition-all duration-600 delay-100">
+                Massage pavilions, wellness rituals, and ocean-view tranquility to restore body and mind.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-col md:flex-row items-center gap-6 justify-between p-8 rounded-3xl bg-stone-50 border border-stone-100 reveal">
+      <div>
+        <p class="section-label mb-2">Day Pass Available</p>
+        <h3 class="font-serif text-2xl text-stone-900">Experience Jara without an overnight stay</h3>
+        <p class="text-stone-400 text-sm mt-1">Access the pools, beach, and all-inclusive food & drinks — by the day.</p>
+      </div>
+      <a href="https://www.jarabeachresort.com/day-pass" target="_blank" class="btn-primary whitespace-nowrap">
+        Get Day Pass <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+      </a>
+    </div>
+  </div>
+</section>
+<section id="rooms" class="py-28 lg:py-40 overflow-hidden" style="background: var(--cream);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <p class="section-label justify-center mb-5">Private Sanctuaries</p>
+      <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl text-stone-900 tracking-tight mb-5">
+        Your Coastal <em style="color: var(--ocean-mid);">Haven</em>
+      </h2>
+      <p class="text-stone-400 font-light text-base leading-relaxed">
+        Six distinct room categories, 20 en-suite rooms total — each exuding coastal elegance with breathtaking ocean views.
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-2 justify-center mb-12 reveal">
+      <button class="room-tab active text-[10px] tracking-[0.2em] uppercase px-5 py-2.5 rounded-full border border-stone-200 font-medium" data-tab="garden">Garden</button>
+      <button class="room-tab text-[10px] tracking-[0.2em] uppercase px-5 py-2.5 rounded-full border border-stone-200 font-medium text-stone-400" data-tab="ocean">Ocean Deluxe</button>
+      <button class="room-tab text-[10px] tracking-[0.2em] uppercase px-5 py-2.5 rounded-full border border-stone-200 font-medium text-stone-400" data-tab="family">Family</button>
+      <button class="room-tab text-[10px] tracking-[0.2em] uppercase px-5 py-2.5 rounded-full border border-stone-200 font-medium text-stone-400" data-tab="studio">Studios</button>
+      <button class="room-tab text-[10px] tracking-[0.2em] uppercase px-5 py-2.5 rounded-full border border-stone-200 font-medium text-stone-400" data-tab="loft">Lofts</button>
+      <button class="room-tab text-[10px] tracking-[0.2em] uppercase px-5 py-2.5 rounded-full border border-stone-200 font-medium text-stone-400" data-tab="superior">Superior</button>
+    </div>
+    <div class="room-panel active grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div class="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-2xl group">
+        <img src="jaragardenrooms.avif" alt="Garden Rooms" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+        <div class="absolute top-6 left-6"><span class="glass-dark rounded-full px-4 py-2 text-[10px] tracking-widest uppercase text-white">Rooms 18–19</span></div>
+      </div>
+      <div>
+        <p class="section-label mb-4">Garden Rooms</p>
+        <h3 class="font-serif text-4xl text-stone-900 mb-4">Lush & Serene</h3>
+        <p class="text-stone-400 font-light leading-relaxed mb-8 text-base">
+          Immersed in tropical greenery, our Garden Rooms offer a peaceful sanctuary with direct garden access and elegantly appointed interiors. 2 rooms, each designed for 2 adults seeking tranquil refuge.
+        </p>
+        <div class="grid grid-cols-2 gap-y-4 mb-10">
+          <div class="amenity-item"><iconify-icon icon="solar:leaf-linear" width="16" style="color:var(--coral)"></iconify-icon> Private Garden View</div>
+          <div class="amenity-item"><iconify-icon icon="solar:wifi-linear" width="16" style="color:var(--coral)"></iconify-icon> High-Speed Wi-Fi</div>
+          <div class="amenity-item"><iconify-icon icon="solar:bath-linear" width="16" style="color:var(--coral)"></iconify-icon> En-Suite Bathroom</div>
+          <div class="amenity-item"><iconify-icon icon="solar:snowflake-linear" width="16" style="color:var(--coral)"></iconify-icon> Air Conditioning</div>
+          <div class="amenity-item"><iconify-icon icon="solar:bed-linear" width="16" style="color:var(--coral)"></iconify-icon> King Bed</div>
+          <div class="amenity-item"><iconify-icon icon="solar:users-group-rounded-linear" width="16" style="color:var(--coral)"></iconify-icon> Sleeps 2 Adults</div>
+        </div>
+        <div class="flex gap-4">
+          <a href="https://www.jarabeachresort.com/garden" target="_blank" class="btn-primary">Book This Room</a>
+          <a href="https://www.jarabeachresort.com/garden" target="_blank" class="btn-outline">View Details</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-panel grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div class="lg:order-2 relative rounded-3xl overflow-hidden aspect-[4/3] shadow-2xl group">
+        <img src="jaraoceandeluxeroom.avif" alt="Ocean Deluxe" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+        <div class="absolute top-6 left-6"><span class="glass-dark rounded-full px-4 py-2 text-[10px] tracking-widest uppercase text-white">Rooms 1–5</span></div>
+      </div>
+      <div class="lg:order-1">
+        <p class="section-label mb-4">Ocean Deluxe</p>
+        <h3 class="font-serif text-4xl text-stone-900 mb-4">Atlantic Panoramas</h3>
+        <p class="text-stone-400 font-light leading-relaxed mb-8 text-base">
+          Wake to sweeping ocean views and the sound of breaking waves. Our Ocean Deluxe rooms blend open-air design with luxurious finishes. 5 rooms, accommodating up to 4 guests.
+        </p>
+        <div class="grid grid-cols-2 gap-y-4 mb-10">
+          <div class="amenity-item"><iconify-icon icon="solar:water-linear" width="16" style="color:var(--coral)"></iconify-icon> Ocean Facing</div>
+          <div class="amenity-item"><iconify-icon icon="solar:safe-square-linear" width="16" style="color:var(--coral)"></iconify-icon> Private Safe</div>
+          <div class="amenity-item"><iconify-icon icon="solar:bottle-linear" width="16" style="color:var(--coral)"></iconify-icon> Stocked Minibar</div>
+          <div class="amenity-item"><iconify-icon icon="solar:wind-linear" width="16" style="color:var(--coral)"></iconify-icon> Open-Air Design</div>
+          <div class="amenity-item"><iconify-icon icon="solar:bed-linear" width="16" style="color:var(--coral)"></iconify-icon> Premium Bedding</div>
+          <div class="amenity-item"><iconify-icon icon="solar:users-group-rounded-linear" width="16" style="color:var(--coral)"></iconify-icon> Up to 4 Guests</div>
+        </div>
+        <div class="flex gap-4">
+          <a href="https://www.jarabeachresort.com/ocean-deluxe" target="_blank" class="btn-primary">Book This Room</a>
+          <a href="https://www.jarabeachresort.com/ocean-deluxe" target="_blank" class="btn-outline">View Details</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-panel grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div class="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-2xl group">
+        <img src="jarafamilyroom.avif" alt="Family Rooms" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+        <div class="absolute top-6 left-6"><span class="glass-dark rounded-full px-4 py-2 text-[10px] tracking-widest uppercase text-white">Rooms 6–9</span></div>
+      </div>
+      <div>
+        <p class="section-label mb-4">Family Rooms</p>
+        <h3 class="font-serif text-4xl text-stone-900 mb-4">Room for Everyone</h3>
+        <p class="text-stone-400 font-light leading-relaxed mb-8 text-base">
+          Elegantly spacious rooms crafted for families who refuse to compromise on luxury. With generous floor plans and thoughtful amenities, our Family Rooms sleep up to 5 adults across 4 rooms.
+        </p>
+        <div class="grid grid-cols-2 gap-y-4 mb-10">
+          <div class="amenity-item"><iconify-icon icon="solar:home-2-linear" width="16" style="color:var(--coral)"></iconify-icon> Spacious Layout</div>
+          <div class="amenity-item"><iconify-icon icon="solar:water-linear" width="16" style="color:var(--coral)"></iconify-icon> Beach Access</div>
+          <div class="amenity-item"><iconify-icon icon="solar:tv-linear" width="16" style="color:var(--coral)"></iconify-icon> 4K Entertainment</div>
+          <div class="amenity-item"><iconify-icon icon="solar:bath-linear" width="16" style="color:var(--coral)"></iconify-icon> Outdoor Shower</div>
+          <div class="amenity-item"><iconify-icon icon="solar:bed-linear" width="16" style="color:var(--coral)"></iconify-icon> Multiple Beds</div>
+          <div class="amenity-item"><iconify-icon icon="solar:users-group-rounded-linear" width="16" style="color:var(--coral)"></iconify-icon> Up to 5 Adults</div>
+        </div>
+        <div class="flex gap-4">
+          <a href="https://www.jarabeachresort.com/family-rooms" target="_blank" class="btn-primary">Book This Room</a>
+          <a href="https://www.jarabeachresort.com/family-rooms" target="_blank" class="btn-outline">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-panel grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div class="lg:order-2 relative rounded-3xl overflow-hidden aspect-[4/3] shadow-2xl group">
+        <img src="jarastudioroom.avif" alt="The Studios" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+        <div class="absolute top-6 left-6"><span class="glass-dark rounded-full px-4 py-2 text-[10px] tracking-widest uppercase text-white">Rooms 14–17</span></div>
+      </div>
+      <div class="lg:order-1">
+        <p class="section-label mb-4">The Studios</p>
+        <h3 class="font-serif text-4xl text-stone-900 mb-4">Open-Plan Luxury</h3>
+        <p class="text-stone-400 font-light leading-relaxed mb-8 text-base">
+          Contemporary studio-style rooms with panoramic ocean vistas and minimalist luxury finishes. Wraparound terrace views let the outdoors in. 4 rooms, accommodating up to 4 adults.
+        </p>
+        <div class="grid grid-cols-2 gap-y-4 mb-10">
+          <div class="amenity-item"><iconify-icon icon="solar:sun-fog-linear" width="16" style="color:var(--coral)"></iconify-icon> Wraparound Terrace</div>
+          <div class="amenity-item"><iconify-icon icon="solar:water-linear" width="16" style="color:var(--coral)"></iconify-icon> Oceanfront View</div>
+          <div class="amenity-item"><iconify-icon icon="solar:home-angle-linear" width="16" style="color:var(--coral)"></iconify-icon> Open-Plan Living</div>
+          <div class="amenity-item"><iconify-icon icon="solar:wind-linear" width="16" style="color:var(--coral)"></iconify-icon> Natural Ventilation</div>
+          <div class="amenity-item"><iconify-icon icon="solar:bed-linear" width="16" style="color:var(--coral)"></iconify-icon> King Configuration</div>
+          <div class="amenity-item"><iconify-icon icon="solar:users-group-rounded-linear" width="16" style="color:var(--coral)"></iconify-icon> Up to 4 Adults</div>
+        </div>
+        <div class="flex gap-4">
+          <a href="https://www.jarabeachresort.com/studios" target="_blank" class="btn-primary">Book This Room</a>
+          <a href="https://www.jarabeachresort.com/studios" target="_blank" class="btn-outline">View Details</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-panel grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div class="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-2xl group">
+        <img src="jarabeachloft.avif" alt="The Lofts" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+        <div class="absolute top-6 left-6"><span class="glass-dark rounded-full px-4 py-2 text-[10px] tracking-widest uppercase text-white">The Lofts</span></div>
+      </div>
+      <div>
+        <p class="section-label mb-4">The Lofts</p>
+        <h3 class="font-serif text-4xl text-stone-900 mb-4">Double-Height Drama</h3>
+        <p class="text-stone-400 font-light leading-relaxed mb-8 text-base">
+          Our most architecturally striking rooms — double-height ceilings, mezzanine sleeping areas, and dramatic ocean outlooks combine for a truly exceptional retreat. Ideal for couples seeking something extraordinary.
+        </p>
+        <div class="grid grid-cols-2 gap-y-4 mb-10">
+          <div class="amenity-item"><iconify-icon icon="solar:buildings-2-linear" width="16" style="color:var(--coral)"></iconify-icon> Double-Height Ceiling</div>
+          <div class="amenity-item"><iconify-icon icon="solar:water-linear" width="16" style="color:var(--coral)"></iconify-icon> Ocean Views</div>
+          <div class="amenity-item"><iconify-icon icon="solar:staircase-up-linear" width="16" style="color:var(--coral)"></iconify-icon> Mezzanine Level</div>
+          <div class="amenity-item"><iconify-icon icon="solar:bath-linear" width="16" style="color:var(--coral)"></iconify-icon> Luxury Bathroom</div>
+          <div class="amenity-item"><iconify-icon icon="solar:bed-linear" width="16" style="color:var(--coral)"></iconify-icon> King Bed</div>
+          <div class="amenity-item"><iconify-icon icon="solar:snowflake-linear" width="16" style="color:var(--coral)"></iconify-icon> Climate Control</div>
+        </div>
+        <div class="flex gap-4">
+          <a href="https://www.jarabeachresort.com/lofts" target="_blank" class="btn-primary">Book This Room</a>
+          <a href="https://www.jarabeachresort.com/lofts" target="_blank" class="btn-outline">View Details</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-panel grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div class="lg:order-2 relative rounded-3xl overflow-hidden aspect-[4/3] shadow-2xl group">
+        <img src="jarabeachsuperior.avif" alt="Superior Rooms" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105">
+        <div class="absolute top-6 left-6"><span class="glass-dark rounded-full px-4 py-2 text-[10px] tracking-widest uppercase text-white">Superior</span></div>
+      </div>
+      <div class="lg:order-1">
+        <p class="section-label mb-4">Superior Rooms</p>
+        <h3 class="font-serif text-4xl text-stone-900 mb-4">Refined & Ready</h3>
+        <p class="text-stone-400 font-light leading-relaxed mb-8 text-base">
+          Thoughtfully designed Superior Rooms offer the perfect balance of comfort and elegance. Ideal for couples or solo travellers looking for premium coastal living without compromise.
+        </p>
+        <div class="grid grid-cols-2 gap-y-4 mb-10">
+          <div class="amenity-item"><iconify-icon icon="solar:water-linear" width="16" style="color:var(--coral)"></iconify-icon> Sea Views</div>
+          <div class="amenity-item"><iconify-icon icon="solar:wifi-linear" width="16" style="color:var(--coral)"></iconify-icon> High-Speed Wi-Fi</div>
+          <div class="amenity-item"><iconify-icon icon="solar:bath-linear" width="16" style="color:var(--coral)"></iconify-icon> En-Suite Bath</div>
+          <div class="amenity-item"><iconify-icon icon="solar:safe-square-linear" width="16" style="color:var(--coral)"></iconify-icon> In-Room Safe</div>
+          <div class="amenity-item"><iconify-icon icon="solar:bed-linear" width="16" style="color:var(--coral)"></iconify-icon> Premium Linens</div>
+          <div class="amenity-item"><iconify-icon icon="solar:snowflake-linear" width="16" style="color:var(--coral)"></iconify-icon> Air Conditioning</div>
+        </div>
+        <div class="flex gap-4">
+          <a href="https://www.jarabeachresort.com/superior" target="_blank" class="btn-primary">Book This Room</a>
+          <a href="https://www.jarabeachresort.com/superior" target="_blank" class="btn-outline">View Details</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section class="relative py-32 overflow-hidden noise" style="background: var(--ocean);">
+  <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, rgba(200,112,74,0.4) 0%, transparent 60%), radial-gradient(circle at 80% 50%, rgba(184,150,90,0.3) 0%, transparent 60%);"></div>
+  <div class="relative z-10 max-w-4xl mx-auto px-6 text-center reveal">
+    <iconify-icon icon="solar:quote-up-bold" class="mb-8 mx-auto block" width="40" style="color: rgba(255,255,255,0.15)"></iconify-icon>
+    <blockquote class="font-serif text-3xl md:text-5xl text-white leading-snug tracking-tight italic mb-10">
+      "It's not just a place to stay — it's the perfect location to immerse yourself in an atmosphere of true relaxation."
+    </blockquote>
+    <div class="flex flex-col items-center gap-2">
+      <div class="w-10 h-px bg-white/25 mb-2"></div>
+      <p class="text-white/70 font-medium tracking-wide text-sm">Family Owned &amp; Operated</p>
+      <p class="text-[11px] tracking-[0.3em] uppercase" style="color: var(--gold);">Nigeria's Premier Beach Experience · Est. 2019</p>
+    </div>
+  </div>
+</section>
+<section id="dining" class="py-28 lg:py-40 bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+      <div class="reveal">
+        <p class="section-label mb-5">Gastronomy</p>
+        <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl text-stone-900 tracking-tight leading-tight">
+          Authentic<br><em style="color: var(--coral);">Flavours</em>
+        </h2>
+      </div>
+      <p class="reveal text-stone-400 font-light text-sm max-w-xs leading-relaxed">
+        From all-inclusive daily dining to premium à la carte experiences. Every plate tells a story.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 reveal">
+
+      <div class="group cursor-pointer md:-mt-12">
+        <div class="overflow-hidden rounded-2xl aspect-[3/4] mb-6 relative">
+          <img src="food1.jpg" alt="The Pool Bar" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+          <div class="absolute inset-0 bg-stone-950/0 group-hover:bg-stone-950/15 transition-colors duration-500"></div>
+          <div class="absolute bottom-6 left-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-400">
+            <a href="https://www.jarabeachresort.com/paidmenu" target="_blank" class="btn-outline-white text-[10px] w-full justify-center">View Menu</a>
+          </div>
+        </div>
+        <div class="text-center">
+          <h3 class="font-serif text-xl text-stone-900 mb-1 group-hover:text-amber-700 transition-colors">Jara Restaurant & Bar</h3>
+          <p class="text-[10px] uppercase tracking-[0.25em] text-stone-400">Tropical Meals & Cocktails</p>
+        </div>
+      </div>
+      <div class="group cursor-pointer">
+        <div class="overflow-hidden rounded-2xl aspect-[3/4] mb-6 relative">
+          <img src="food2.jpg" alt="Private Dining" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+          <div class="absolute inset-0 bg-stone-950/0 group-hover:bg-stone-950/15 transition-colors duration-500"></div>
+          <div class="absolute bottom-6 left-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-400">
+            <a href="https://www.jarabeachresort.com/extras/special-requests" target="_blank" class="btn-outline-white text-[10px] w-full justify-center">Enquire</a>
+          </div>
+        </div>
+        <div class="text-center">
+          <h3 class="font-serif text-xl text-stone-900 mb-1 group-hover:text-amber-700 transition-colors">Private Dining</h3>
+          <p class="text-[10px] uppercase tracking-[0.25em] text-stone-400">Special Occasions</p>
+        </div>
+      </div>
+    </div>
+    <div class="mt-14 flex flex-col md:flex-row gap-6 items-start p-8 rounded-3xl border border-amber-100 bg-amber-50/50 reveal">
+      <iconify-icon icon="solar:info-circle-linear" width="22" class="text-amber-600 shrink-0 mt-0.5"></iconify-icon>
+      <div>
+        <p class="text-stone-800 font-medium mb-1 text-sm">All-Inclusive Food &amp; Drink</p>
+        <p class="text-stone-500 text-sm font-light leading-relaxed">
+          All overnight packages and day passes include access to our all-inclusive menu. Premium items from the Jara Jara Paid Menu are available as upgrades. <a href="https://www.jarabeachresort.com/all-inclusive" target="_blank" class="underline hover:text-amber-700 transition-colors">Learn about all-inclusive →</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="gallery" class="py-28 lg:py-40" style="background: var(--cream);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+    <div class="flex justify-between items-end mb-12 reveal">
+      <div>
+        <p class="section-label mb-4">Visual Journey</p>
+        <h2 class="font-serif text-4xl md:text-5xl text-stone-900 tracking-tight">The Resort,<br><em style="color: var(--ocean-mid);">Captured</em></h2>
+      </div>
+      <a href="https://www.jarabeachresort.com/360tours" target="_blank" class="hidden md:flex btn-outline items-center gap-2">
+        <iconify-icon icon="solar:360-linear" width="16"></iconify-icon> 360° Tours
+      </a>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 lg:gap-4 reveal">
+      <div class="gallery-item col-span-2 row-span-2 h-80 md:h-auto md:aspect-square">
+        <img src="java1.jpg" alt="Resort Pool">
+      </div>
+      <div class="gallery-item aspect-square">
+        <img src="java2.jpg" alt="Drinks">
+      </div>
+      <div class="gallery-item row-span-2 h-80 md:h-auto">
+        <img src="java3.avif" alt="Hallway" style="height:100%;">
+      </div>
+      <div class="gallery-item aspect-square">
+        <img src="jarapickleball.avif" alt="Balcony">
+      </div>
+      <div class="gallery-item col-span-2 aspect-[2/1]">
+        <img src="jarabeachsuperior.avif" alt="Dining">
+      </div>
+    </div>
+
+    <div class="mt-8 flex justify-center">
+      <a href="https://www.jarabeachresort.com/360tours" target="_blank" class="md:hidden btn-outline mb-4 mr-4 items-center gap-2 flex">
+        <iconify-icon icon="solar:360-linear" width="16"></iconify-icon> 360° Tours
+      </a>
+    </div>
+  </div>
+</section>
+<section class="py-28 lg:py-40 relative overflow-hidden noise" style="background: var(--ink);">
+  <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 70% 30%, rgba(200,112,74,0.25) 0%, transparent 55%);"></div>
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+      <div class="reveal-left">
+        <p class="section-label mb-6" style="color: var(--coral);">Group Retreats & Events</p>
+        <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl text-white tracking-tight leading-tight mb-8">
+          Beyond the<br><em style="color: var(--sand);">Ordinary</em> Meeting
+        </h2>
+        <p class="text-stone-400 font-light leading-relaxed mb-6 text-base">
+          The benefits of gathering your team away from the office are well-known. At Jara, we offer something far beyond a typical corporate retreat — a setting that inspires genuine connection, clarity, and results.
+        </p>
+        <p class="text-stone-400 font-light leading-relaxed mb-10 text-base">
+          Our Conference Quay, Gazebo, PALMA, and ICON venues cater to groups from intimate leadership away-days to full company retreats, weddings, and private celebrations.
+        </p>
+        <div class="grid grid-cols-2 gap-4 mb-10">
+          <div class="p-5 rounded-2xl border border-stone-800">
+            <iconify-icon icon="solar:case-linear" width="20" style="color:var(--gold)" class="mb-3 block"></iconify-icon>
+            <p class="text-white text-sm font-medium mb-1">Corporate Retreats</p>
+            <p class="text-stone-500 text-xs font-light">Conference Quay with AV facilities</p>
+          </div>
+          <div class="p-5 rounded-2xl border border-stone-800">
+            <iconify-icon icon="solar:heart-linear" width="20" style="color:var(--gold)" class="mb-3 block"></iconify-icon>
+            <p class="text-white text-sm font-medium mb-1">Private Events</p>
+            <p class="text-stone-500 text-xs font-light">Weddings, celebrations, milestones</p>
+          </div>
+          <div class="p-5 rounded-2xl border border-stone-800">
+            <iconify-icon icon="solar:diploma-linear" width="20" style="color:var(--gold)" class="mb-3 block"></iconify-icon>
+            <p class="text-white text-sm font-medium mb-1">SABIS Training</p>
+            <p class="text-stone-500 text-xs font-light">Structured professional development</p>
+          </div>
+          <div class="p-5 rounded-2xl border border-stone-800">
+            <iconify-icon icon="solar:palms-linear" width="20" style="color:var(--gold)" class="mb-3 block"></iconify-icon>
+            <p class="text-white text-sm font-medium mb-1">Outdoor Venues</p>
+            <p class="text-stone-500 text-xs font-light">Gazebo, PALMA & beachfront</p>
+          </div>
+        </div>
+        <div class="flex gap-4 flex-wrap">
+          <a href="https://www.jarabeachresort.com/retreats" target="_blank" class="btn-primary">Plan Your Retreat</a>
+          <a href="https://www.jarabeachresort.com/private-events" target="_blank" class="btn-outline-white">Private Events</a>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-2xl">
+          <img src="jaraconferencequay.avif" alt="Events at Jara" class="w-full h-full object-cover">
+          <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(10,20,25,0.5) 0%, transparent 50%);"></div>
+          <div class="absolute bottom-8 left-8 right-8">
+            <div class="glass rounded-xl p-5">
+              <p class="text-white font-serif text-xl mb-1">The Conference Quay</p>
+              <p class="text-stone-300 text-xs font-light">Fully equipped meeting & event space with ocean backdrop</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-28 lg:py-40 bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <div class="text-center max-w-xl mx-auto mb-16 reveal">
+      <p class="section-label justify-center mb-5">Guest Stories</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-stone-900 tracking-tight">Voices of <em style="color: var(--coral);">Jara</em></h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+
+      <div class="testimonial-card">
+        <div class="flex gap-1 mb-5">
+          <iconify-icon icon="solar:star-bold" style="color:var(--gold)" width="16"></iconify-icon>
+          <iconify-icon icon="solar:star-bold" style="color:var(--gold)" width="16"></iconify-icon>
+          <iconify-icon icon="solar:star-bold" style="color:var(--gold)" width="16"></iconify-icon>
+          <iconify-icon icon="solar:star-bold" style="color:var(--gold)" width="16"></iconify-icon>
+          <iconify-icon icon="solar:star-bold" style="color:var(--gold)" width="16"></iconify-icon>
+        </div>
+        <p class="text-stone-600 font-light leading-relaxed text-sm mb-6">
+          "An absolutely magical experience. The all-inclusive package meant we could fully relax without thinking about a thing. The beach, the food, the staff — everything was perfect."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-stone-100 flex items-center justify-center text-stone-500 text-sm font-medium">A</div>
+          <div>
+            <p class="text-stone-800 text-sm font-medium">Amara O.</p>
+            <p class="text-stone-400 text-xs">Lagos, Nigeria</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card" style="background: var(--ocean); border-color: transparent;">
+        <div class="flex gap-1 mb-5">
+          <iconify-icon icon="solar:star-bold" style="color:var(--gold)" width="16"></iconify-icon>
+          <iconify-icon icon="solar:star-bold" style="color:var(--gold)" width="16"></iconify-icon>
+          <iconify-icon icon="solar:star-bold" style="color:var(--gold)" width="16"></iconify-icon>
+          <iconify-icon icon="solar:star-bold" style="color:var(--gold)" width="16"></iconify-icon>
+          <iconify-icon icon="solar:star-bold" style="color:var(--gold)" width="16"></iconify-icon>
+        </div>
+        <p class="text-stone-200 font-light leading-relaxed text-sm mb-6">
+          "We brought the whole family and it was the trip of a lifetime. The kids loved the activities, we loved the peace and privacy. Jara has raised the bar for Nigerian hospitality."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white text-sm font-medium">K</div>
+          <div>
+            <p class="text-white text-sm font-medium">Kemi & Tunde B.</p>
+            <p class="text-stone-400 text-xs">Abuja, Nigeria</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="flex gap-1 mb-5">
+          <iconify-icon icon="solar:star-bold" style="color:var(--gold)" width="16"></iconify-icon>
+          <iconify-icon icon="solar:star-bold" style="color:var(--gold)" width="16"></iconify-icon>
+          <iconify-icon icon="solar:star-bold" style="color:var(--gold)" width="16"></iconify-icon>
+          <iconify-icon icon="solar:star-bold" style="color:var(--gold)" width="16"></iconify-icon>
+          <iconify-icon icon="solar:star-bold" style="color:var(--gold)" width="16"></iconify-icon>
+        </div>
+        <p class="text-stone-600 font-light leading-relaxed text-sm mb-6">
+          "Hosted our company retreat here and it was transformative. The Conference Quay is world-class, the food was superb, and the team was incredibly professional throughout."
+        </p>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-stone-100 flex items-center justify-center text-stone-500 text-sm font-medium">D</div>
+          <div>
+            <p class="text-stone-800 text-sm font-medium">David M.</p>
+            <p class="text-stone-400 text-xs">London, UK</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="location" class="py-28 lg:py-40" style="background: var(--cream);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-12">
+      <div class="reveal-left">
+        <p class="section-label mb-5">Find Us</p>
+        <h2 class="font-serif text-4xl md:text-5xl text-stone-900 tracking-tight mb-6">
+          Ibeju-Lekki,<br><em style="color: var(--ocean-mid);">Lagos</em>
+        </h2>
+        <p class="text-stone-400 font-light leading-relaxed mb-8 text-base">
+          Jara Beach Resort is located along the pristine Atlantic coastline of Ibeju-Lekki, easily accessible by road from Lagos Island and the mainland. Just beyond the Lekki Free Zone, moments from nature and miles from city noise.
+        </p>
+
+        <div class="space-y-5 mb-10">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full border border-stone-200 flex items-center justify-center shrink-0">
+              <iconify-icon icon="solar:map-point-linear" width="18" style="color:var(--coral)"></iconify-icon>
+            </div>
+            <div>
+              <p class="text-stone-800 font-medium text-sm mb-0.5">Address</p>
+              <p class="text-stone-400 text-sm font-light">KM 51, Lekki-Epe Expressway, Ibeju-Lekki, Lagos, Nigeria</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full border border-stone-200 flex items-center justify-center shrink-0">
+              <iconify-icon icon="solar:phone-linear" width="18" style="color:var(--coral)"></iconify-icon>
+            </div>
+            <div>
+              <p class="text-stone-800 font-medium text-sm mb-0.5">Phone</p>
+              <a href="tel:+2349000000000" class="text-stone-400 text-sm font-light hover:text-stone-800 transition-colors">+234909040814</a>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full border border-stone-200 flex items-center justify-center shrink-0">
+              <iconify-icon icon="solar:letter-linear" width="18" style="color:var(--coral)"></iconify-icon>
+            </div>
+            <div>
+              <p class="text-stone-800 font-medium text-sm mb-0.5">Email</p>
+              <a href="mailto:reservations@jarabeachresort.com" class="text-stone-400 text-sm font-light hover:text-stone-800 transition-colors">reservations@jarabeachresort.com</a>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full border border-stone-200 flex items-center justify-center shrink-0">
+              <iconify-icon icon="solar:clock-circle-linear" width="18" style="color:var(--coral)"></iconify-icon>
+            </div>
+            <div>
+              <p class="text-stone-800 font-medium text-sm mb-0.5">Check-In / Check-Out</p>
+              <p class="text-stone-400 text-sm font-light">Check-in from 2:00 PM · Check-out by 12:00 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://maps.google.com/?q=Jara+Beach+Resort+Ibeju+Lekki+Lagos" target="_blank" class="btn-primary">
+          <iconify-icon icon="solar:map-point-bold" width="16"></iconify-icon>
+          Get Directions
+        </a>
+      </div>
+      <div class="reveal-right">
+        <div class="map-embed w-full aspect-[4/3] shadow-2xl">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.906714!2d3.8890!3d6.4490!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103bf55c2e75af35%3A0x0!2sIbeju-Lekki%2C+Lagos!5e0!3m2!1sen!2sng!4v1700000000000"
+            width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Jara Beach Resort Location">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="py-28 lg:py-40 bg-white">
+  <div class="max-w-3xl mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16 reveal">
+      <p class="section-label justify-center mb-5">FAQs</p>
+      <h2 class="font-serif text-4xl md:text-5xl text-stone-900 tracking-tight">Good to <em style="color: var(--coral);">Know</em></h2>
+    </div>
+
+    <div class="space-y-3 reveal" id="faq-container">
+
+      <div class="faq-item border border-stone-100 rounded-2xl overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between px-7 py-5 text-left">
+          <span class="text-stone-800 font-medium text-sm">What is included in the all-inclusive package?</span>
+          <iconify-icon icon="solar:add-square-linear" class="faq-icon text-stone-400 shrink-0" width="20"></iconify-icon>
+        </button>
+        <div class="faq-body px-7">
+          <p class="text-stone-500 font-light text-sm leading-relaxed pb-5">
+            All overnight stays and day passes include all food and drink from our standard menu, access to both swimming pools, the private beach, all inclusive activities (volleyball, table tennis, pool table, cinema screen, playground), and use of all resort facilities. Premium items from the Jara Jara Paid Menu are available as add-ons.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-stone-100 rounded-2xl overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between px-7 py-5 text-left">
+          <span class="text-stone-800 font-medium text-sm">Is a Day Pass available?</span>
+          <iconify-icon icon="solar:add-square-linear" class="faq-icon text-stone-400 shrink-0" width="20"></iconify-icon>
+        </button>
+        <div class="faq-body px-7">
+          <p class="text-stone-500 font-light text-sm leading-relaxed pb-5">
+            Yes! Our Day Pass gives you full access to the resort from morning until evening — including beach, pools, food, and drink. Tickets must be booked in advance. Visit our <a href="https://www.jarabeachresort.com/day-pass" target="_blank" class="underline">Day Pass page</a> to check availability.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-stone-100 rounded-2xl overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between px-7 py-5 text-left">
+          <span class="text-stone-800 font-medium text-sm">How do I get to Jara Beach Resort?</span>
+          <iconify-icon icon="solar:add-square-linear" class="faq-icon text-stone-400 shrink-0" width="20"></iconify-icon>
+        </button>
+        <div class="faq-body px-7">
+          <p class="text-stone-500 font-light text-sm leading-relaxed pb-5">
+            We are accessible by road, located at KM 51 on the Lekki-Epe Expressway in Ibeju-Lekki, Lagos. We're approximately 1.5–2 hours from Lagos Island depending on traffic. Uber and ride-hailing services reach us directly.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-stone-100 rounded-2xl overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between px-7 py-5 text-left">
+          <span class="text-stone-800 font-medium text-sm">Is Jara suitable for children?</span>
+          <iconify-icon icon="solar:add-square-linear" class="faq-icon text-stone-400 shrink-0" width="20"></iconify-icon>
+        </button>
+        <div class="faq-body px-7">
+          <p class="text-stone-500 font-light text-sm leading-relaxed pb-5">
+            Absolutely. Jara warmly welcomes children of all ages. We have a dedicated children's playground, shallow pool areas, and family rooms that sleep up to 5. Our team is trained to ensure a safe and memorable experience for young guests. <a href="https://www.jarabeachresort.com/children" target="_blank" class="underline">Learn more about children at Jara →</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-stone-100 rounded-2xl overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between px-7 py-5 text-left">
+          <span class="text-stone-800 font-medium text-sm">Can I book Jara for a private event or corporate retreat?</span>
+          <iconify-icon icon="solar:add-square-linear" class="faq-icon text-stone-400 shrink-0" width="20"></iconify-icon>
+        </button>
+        <div class="faq-body px-7">
+          <p class="text-stone-500 font-light text-sm leading-relaxed pb-5">
+            Yes — we have multiple purpose-built venues including the Conference Quay, Gazebo, PALMA, and ICON for events of all sizes. Contact our events team directly or visit our <a href="https://www.jarabeachresort.com/private-events" target="_blank" class="underline">Private Events page</a> for more details.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-stone-100 rounded-2xl overflow-hidden">
+        <button class="faq-trigger w-full flex items-center justify-between px-7 py-5 text-left">
+          <span class="text-stone-800 font-medium text-sm">What is the 100 Club?</span>
+          <iconify-icon icon="solar:add-square-linear" class="faq-icon text-stone-400 shrink-0" width="20"></iconify-icon>
+        </button>
+        <div class="faq-body px-7">
+          <p class="text-stone-500 font-light text-sm leading-relaxed pb-5">
+            The 100 Club is Jara's exclusive loyalty programme for our most devoted guests. Members enjoy priority booking, special rates, exclusive event invitations, and personalised service. <a href="https://www.jarabeachresort.com/100club" target="_blank" class="underline">Apply here →</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 text-center">
+      <a href="https://www.jarabeachresort.com/faqs" target="_blank" class="btn-outline">View All FAQs</a>
+    </div>
+  </div>
+</section>
+<section class="relative py-28 overflow-hidden noise" style="background: var(--ink);">
+  <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(circle at 30% 70%, rgba(184,150,90,0.3) 0%, transparent 55%), radial-gradient(circle at 80% 20%, rgba(200,112,74,0.2) 0%, transparent 55%);"></div>
+  <div class="max-w-2xl mx-auto px-6 text-center relative z-10 reveal">
+    <p class="section-label justify-center mb-6" style="color: var(--gold);">
+      <span style="background: var(--gold); width:24px; height:1px; display:inline-block;"></span>
+      Stay Connected
+    </p>
+    <h2 class="font-serif text-4xl md:text-5xl text-white tracking-tight mb-5">
+      Unlock Exclusive<br><em style="color: var(--sand);">Privileges</em>
+    </h2>
+    <p class="text-stone-400 font-light mb-10 text-base leading-relaxed">
+      Subscribe for seasonal offers, early access to events, and curated updates from Jara Beach Resort — delivered directly to your inbox.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-0 max-w-md mx-auto">
+      <input type="email" id="newsletter-email" placeholder="Your email address" class="flex-1 bg-white/8 border border-white/15 rounded-l-xl sm:rounded-r-none rounded-xl px-5 py-4 text-white placeholder-stone-500 text-sm outline-none focus:border-white/30 transition-colors mb-2 sm:mb-0">
+      <button onclick="subscribeNewsletter()" class="btn-primary rounded-xl sm:rounded-l-none px-8 whitespace-nowrap" style="border-radius: 0 12px 12px 0;">
+        Subscribe
+      </button>
+    </div>
+    <p class="text-stone-600 text-xs mt-4">We respect your privacy. Unsubscribe at any time.</p>
+  </div>
+</section>
+<footer class="bg-stone-950 text-stone-300 pt-24 pb-12 relative overflow-hidden">
+  <div class="absolute inset-0 opacity-[0.025]" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cfilter id=\"n\"%3E%3CfeTurbulence type=\"fractalNoise\" baseFrequency=\"0.9\" numOctaves=\"3\"/%3E%3C/filter%3E%3Crect width=\"100%25\" height=\"100%25\" filter=\"url(%23n)\"/%3E%3C/svg%3E');"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 mb-20">
+
+      <div class="lg:col-span-4">
+        <a href="#" class="block mb-6">
+          <p class="font-serif text-4xl text-white tracking-tight">JARA</p>
+          <p class="text-[10px] tracking-[0.3em] uppercase text-stone-500 mt-0.5">Beach Resort</p>
+        </a>
+        <p class="text-stone-400 font-light leading-relaxed text-sm mb-8 max-w-xs">
+          A private haven in Ibeju-Lekki where timeless coastal elegance meets the rhythm of the Atlantic. Family owned since 2019.
+        </p>
+        <div class="flex items-center gap-6">
+          <a href="https://instagram.com/jarabeachresort" class="text-stone-500 hover:text-white transition-colors" aria-label="Instagram">
+            <iconify-icon icon="mdi:instagram" width="20"></iconify-icon>
+          </a>
+          <a href="https://facebook.com" class="text-stone-500 hover:text-white transition-colors" aria-label="Facebook">
+            <iconify-icon icon="ic:baseline-facebook" width="20"></iconify-icon>
+          </a>
+          <a href="https://wa.me/2349090408147" class="text-stone-500 hover:text-white transition-colors" aria-label="WhatsApp">
+            <iconify-icon icon="ic:baseline-whatsapp" width="20"></iconify-icon>
+          </a>
+          <a href="mailto:reservations@jarabeachresort.com" class="text-stone-500 hover:text-white transition-colors" aria-label="Email">
+            <iconify-icon icon="solar:letter-linear" width="20"></iconify-icon>
+          </a>
+        </div>
+      </div>
+      <div class="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-10">
+
+        <div>
+          <h4 class="text-[10px] uppercase tracking-[0.3em] text-stone-500 font-medium mb-5">Experience</h4>
+          <ul class="space-y-3 text-sm font-light">
+            <li><a href="#rooms" class="hover:text-white transition-colors">Accommodations</a></li>
+            <li><a href="#dining" class="hover:text-white transition-colors">Dining</a></li>
+            <li><a href="#discover" class="hover:text-white transition-colors">Activities</a></li>
+            <li><a href="https://www.jarabeachresort.com/private-events" target="_blank" class="hover:text-white transition-colors">Private Events</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-[10px] uppercase tracking-[0.3em] text-stone-500 font-medium mb-5">Stay</h4>
+          <ul class="space-y-3 text-sm font-light">
+            <li><a href="https://www.jarabeachresort.com/day-pass" target="_blank" class="hover:text-white transition-colors">Day Pass</a></li>
+            <li><a href="https://www.jarabeachresort.com/overnight" target="_blank" class="hover:text-white transition-colors">Overnight</a></li>
+            <li><a href="https://www.jarabeachresort.com/100club" target="_blank" class="hover:text-white transition-colors">100 Club</a></li>
+            <li><a href="https://www.jarabeachresort.com/extras" target="_blank" class="hover:text-white transition-colors">Extras & Add-ons</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-[10px] uppercase tracking-[0.3em] text-stone-500 font-medium mb-5">Venues</h4>
+          <ul class="space-y-3 text-sm font-light">
+            <li><a href="https://www.jarabeachresort.com/conferencequay" target="_blank" class="hover:text-white transition-colors">Conference Quay</a></li>
+            <li><a href="https://www.jarabeachresort.com/gazebo" target="_blank" class="hover:text-white transition-colors">Gazebo</a></li>
+            <li><a href="https://www.jarabeachresort.com/palma" target="_blank" class="hover:text-white transition-colors">PALMA</a></li>
+            <li><a href="https://www.jarabeachresort.com/icon" target="_blank" class="hover:text-white transition-colors">ICON</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-[10px] uppercase tracking-[0.3em] text-stone-500 font-medium mb-5">Connect</h4>
+          <ul class="space-y-3 text-sm font-light">
+            <li><a href="https://www.jarabeachresort.com/faqs" target="_blank" class="hover:text-white transition-colors">FAQs</a></li>
+            <li><a href="#location" class="hover:text-white transition-colors">Location</a></li>
+            <li><a href="https://www.jarabeachresort.com/team" target="_blank" class="hover:text-white transition-colors">Our Team</a></li>
+            <li><a href="https://www.jarabeachresort.com/responsiblehospitality" target="_blank" class="hover:text-white transition-colors">Sustainability</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="pt-8 border-t border-stone-800/60 flex flex-col md:flex-row justify-between items-center gap-6">
+      <p class="text-stone-600 text-xs">© 2026 Jara Beach Resort. All rights reserved. Ibeju-Lekki, Lagos, Nigeria.</p>
+      <div class="flex gap-6 text-xs text-stone-600">
+        <a href="https://www.jarabeachresort.com/terms" target="_blank" class="hover:text-stone-300 transition-colors">Terms</a>
+        <a href="#" class="hover:text-stone-300 transition-colors">Privacy</a>
+        <a href="#" class="hover:text-stone-300 transition-colors">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-8 right-6 w-12 h-12 rounded-full bg-stone-900 border border-stone-700 text-white flex items-center justify-center opacity-0 translate-y-4 transition-all duration-400 z-40 hover:bg-stone-800" aria-label="Back to top">
+  <iconify-icon icon="solar:arrow-up-linear" width="18"></iconify-icon>
+</button>
+
+<script>
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+if (window.innerWidth >= 768) {
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  window.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx + 'px';
+    dot.style.top  = my + 'px';
+  }, { passive: true });
+  function animateCursor() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, button, [class*="cursor-pointer"]').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
+  });
+} else {
+  dot.style.display = 'none';
+  ring.style.display = 'none';
+}
+
+const navbar = document.getElementById('navbar');
+let lastScroll = 0, ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      const cur = window.scrollY;
+      if (cur > 80) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+      if (cur > 300 && cur > lastScroll) navbar.classList.add('hide');
+      else navbar.classList.remove('hide');
+      lastScroll = cur;
+
+      const btn = document.getElementById('back-top');
+      if (cur > 600) { btn.style.opacity='1'; btn.style.transform='translateY(0)'; }
+      else { btn.style.opacity='0'; btn.style.transform='translateY(16px)'; }
+
+      ticking = false;
+    });
+    ticking = true;
+  }
+}, { passive: true });
+
+const toggle = document.getElementById('menu-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+const hamLines = document.querySelectorAll('.ham-line');
+let menuOpen = false;
+toggle.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle('open', menuOpen);
+  hamLines[0].style.transform = menuOpen ? 'translateY(8px) rotate(45deg)' : '';
+  hamLines[1].style.opacity   = menuOpen ? '0' : '1';
+  hamLines[2].style.transform = menuOpen ? 'translateY(-6px) rotate(-45deg)' : '';
+  hamLines[2].style.width     = menuOpen ? '24px' : '';
+  document.body.style.overflow = menuOpen ? 'hidden' : '';
+});
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    hamLines.forEach(l => { l.style.transform = ''; l.style.opacity = '1'; l.style.width = ''; });
+    document.body.style.overflow = '';
+  });
+});
+
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('revealed'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObs.observe(el));
+
+document.querySelectorAll('.room-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.room-tab').forEach(b => {
+      b.classList.remove('active');
+      b.classList.add('text-stone-400');
+    });
+    btn.classList.add('active');
+    btn.classList.remove('text-stone-400');
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.room-panel').forEach(p => p.classList.remove('active'));
+    
+    const panels = document.querySelectorAll('.room-panel');
+    const map = { garden:0, ocean:1, family:2, studio:3, loft:4, superior:5 };
+    if (panels[map[tab]]) panels[map[tab]].classList.add('active');
+  });
+});
+
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS   = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+let checkIn = null, checkOut = null;
+let ciMonth, ciYear, coMonth, coYear;
+const today = new Date(); today.setHours(0,0,0,0);
+ciMonth = coMonth = today.getMonth();
+ciYear  = coYear  = today.getFullYear();
+
+function formatDate(d) {
+  if (!d) return 'Select Date';
+  return d.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+}
+function renderCal(containerId, month, year, selectedDate, type) {
+  const c = document.getElementById(containerId);
+  const first = new Date(year, month, 1).getDay();
+  const days  = new Date(year, month+1, 0).getDate();
+  let html = `<div class="flex items-center justify-between mb-4">
+    <button onclick="shiftCal('${type}',-1)" class="w-8 h-8 rounded-full border border-stone-700 flex items-center justify-center text-stone-400 hover:border-white">
+      <iconify-icon icon="solar:arrow-left-linear" width="14"></iconify-icon>
+    </button>
+    <p class="text-white text-sm font-medium">${MONTHS[month]} ${year}</p>
+    <button onclick="shiftCal('${type}',1)" class="w-8 h-8 rounded-full border border-stone-700 flex items-center justify-center text-stone-400 hover:border-white">
+      <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+    </button>
+  </div>
+  <div class="grid grid-cols-7 gap-1 mb-2">`;
+  DAYS.forEach(d => html += `<div class="cal-day text-stone-500 text-[10px] tracking-wide">${d}</div>`);
+  html += '</div><div class="grid grid-cols-7 gap-1">';
+  for (let i=0;i<first;i++) html += `<div class="cal-day empty"></div>`;
+  for (let d=1;d<=days;d++) {
+    const dt = new Date(year, month, d);
+    const isSel = selectedDate && dt.getTime()===selectedDate.getTime();
+    const isPast = dt < today;
+    const isInRange = checkIn && checkOut && dt > checkIn && dt < checkOut;
+    let cls = 'cal-day';
+    if (isSel) cls += ' selected';
+    if (isPast) cls += ' disabled';
+    if (isInRange) cls += ' in-range';
+    html += `<div class="${cls}" onclick="pickDate('${type}',${year},${month},${d})">${d}</div>`;
+  }
+  html += '</div>';
+  c.innerHTML = html;
+}
+function shiftCal(type, dir) {
+  if (type==='ci') {
+    ciMonth += dir;
+    if (ciMonth > 11) { ciMonth=0; ciYear++; }
+    if (ciMonth < 0)  { ciMonth=11; ciYear--; }
+    renderCal('cal-checkin', ciMonth, ciYear, checkIn, 'ci');
+  } else {
+    coMonth += dir;
+    if (coMonth > 11) { coMonth=0; coYear++; }
+    if (coMonth < 0)  { coMonth=11; coYear--; }
+    renderCal('cal-checkout', coMonth, coYear, checkOut, 'co');
+  }
+}
+function pickDate(type, y, m, d) {
+  const dt = new Date(y, m, d);
+  if (dt < today) return;
+  if (type==='ci') {
+    checkIn = dt;
+    if (checkOut && checkOut <= checkIn) checkOut = null;
+    document.getElementById('checkin-display').textContent = formatDate(checkIn);
+    document.getElementById('checkin-cal').classList.remove('visible');
+    document.getElementById('checkout-cal').classList.add('visible');
+    coMonth = m; coYear = y;
+    renderCal('cal-checkout', coMonth, coYear, checkOut, 'co');
+  } else {
+    if (checkIn && dt <= checkIn) return;
+    checkOut = dt;
+    document.getElementById('checkout-display').textContent = formatDate(checkOut);
+    document.getElementById('checkout-cal').classList.remove('visible');
+  }
+  if (document.getElementById('checkin-cal').classList.contains('visible'))
+    renderCal('cal-checkin', ciMonth, ciYear, checkIn, 'ci');
+  if (document.getElementById('checkout-cal').classList.contains('visible'))
+    renderCal('cal-checkout', coMonth, coYear, checkOut, 'co');
+}
+document.getElementById('checkin-trigger').addEventListener('click', e => {
+  e.stopPropagation();
+  renderCal('cal-checkin', ciMonth, ciYear, checkIn, 'ci');
+  document.getElementById('checkin-cal').classList.toggle('visible');
+  document.getElementById('checkout-cal').classList.remove('visible');
+  document.getElementById('guest-popup').classList.remove('visible');
+});
+document.getElementById('checkout-trigger').addEventListener('click', e => {
+  e.stopPropagation();
+  renderCal('cal-checkout', coMonth, coYear, checkOut, 'co');
+  document.getElementById('checkout-cal').classList.toggle('visible');
+  document.getElementById('checkin-cal').classList.remove('visible');
+  document.getElementById('guest-popup').classList.remove('visible');
+});
+document.addEventListener('click', () => {
+  document.getElementById('checkin-cal').classList.remove('visible');
+  document.getElementById('checkout-cal').classList.remove('visible');
+  document.getElementById('guest-popup').classList.remove('visible');
+});
+document.getElementById('checkin-cal').addEventListener('click', e => e.stopPropagation());
+document.getElementById('checkout-cal').addEventListener('click', e => e.stopPropagation());
+
+let adults = 2, children = 0;
+document.getElementById('guest-trigger').addEventListener('click', e => {
+  e.stopPropagation();
+  document.getElementById('guest-popup').classList.toggle('visible');
+  document.getElementById('checkin-cal').classList.remove('visible');
+  document.getElementById('checkout-cal').classList.remove('visible');
+});
+document.getElementById('guest-popup').addEventListener('click', e => e.stopPropagation());
+function changeGuest(type, dir) {
+  if (type==='adults')   { adults   = Math.max(1, Math.min(10, adults+dir));   document.getElementById('adults-count').textContent   = adults; }
+  if (type==='children') { children = Math.max(0, Math.min(8, children+dir));  document.getElementById('children-count').textContent = children; }
+  const txt = adults + ' Adult' + (adults>1?'s':'') + (children>0 ? ', ' + children + ' Child' + (children>1?'ren':'') : '');
+  document.getElementById('guest-display').textContent = txt;
+}
+
+function handleSearch() {
+  const ci = document.getElementById('checkin-display').textContent;
+  const co = document.getElementById('checkout-display').textContent;
+  const rtype = document.querySelector('select').value;
+  let url = 'https://www.jarabeachresort.com/overnight';
+  if (rtype) url = 'https://www.jarabeachresort.com/' + rtype;
+  window.open(url, '_blank');
+}
+
+const items = [
+  '✦ Pristine Atlantic Beachfront',
+  '✦ Award-Winning Hospitality',
+  '✦ All-Inclusive Food & Drink',
+  '✦ 20 En-Suite Rooms',
+  '✦ Two Swimming Pools',
+  '✦ Family-Owned Since 2019',
+  '✦ Private Events & Retreats',
+  '✦ Day Pass Available',
+  '✦ Ibeju-Lekki · Lagos',
+  '✦ 100 Club Members Programme',
+];
+const track = document.querySelector('.ticker-track');
+const content = items.join('&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;') + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+track.innerHTML = `<span class="text-stone-400 text-xs tracking-[0.25em] uppercase font-light whitespace-nowrap pr-8">${content}${content}</span>`;
+
+document.querySelectorAll('.faq-trigger').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const body = item.querySelector('.faq-body');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-body').classList.remove('open');
+    });
+    if (!isOpen) { item.classList.add('open'); body.classList.add('open'); }
+  });
+});
+
+function subscribeNewsletter() {
+  const email = document.getElementById('newsletter-email').value.trim();
+  if (!email || !email.includes('@')) {
+    document.getElementById('newsletter-email').style.borderColor = 'rgba(200,112,74,0.6)';
+    return;
+  }
+  document.getElementById('newsletter-email').value = '';
+  document.getElementById('newsletter-email').placeholder = '✓  Thank you for subscribing!';
+  document.getElementById('newsletter-email').style.borderColor = 'rgba(255,255,255,0.3)';
+}
+</script>
+
+</body>
+</html>
